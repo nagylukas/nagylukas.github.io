@@ -174,6 +174,7 @@ body.loaded .anim-rule::after{ transform:scaleX(1); }
   letter-spacing:-0.015em; margin:0; }
 .feat--big .feat__title{ font-size:34px; }
 .feat__year{ font-size:14px; color:var(--faint); font-variant-numeric:tabular-nums; }
+.feat__year-wrap{ display:inline-flex; align-items:center; gap:8px; align-self:center; }
 .feat__blurb{ color:var(--soft); margin:0; font-size:16px; text-wrap:pretty; max-width:54ch; }
 .feat--big .feat__blurb{ font-size:17.5px; }
 .feat__meta{ display:flex; align-items:center; justify-content:space-between; gap:14px;
@@ -221,6 +222,11 @@ body.loaded .anim-rule::after{ transform:scaleX(1); }
 .card__top{ display:flex; align-items:center; justify-content:space-between; gap:10px; }
 .card__cat{ font-size:12.5px; font-weight:500; color:var(--accent); white-space:nowrap; }
 .card__year{ font-size:13px; color:var(--faint); font-variant-numeric:tabular-nums; }
+.card__year-wrap{ display:inline-flex; align-items:center; gap:8px; }
+.status-tag{ display:inline-flex; align-items:center; font-size:11px; font-weight:600; letter-spacing:.03em;
+  color:var(--accent); background:color-mix(in oklab, var(--accent) 16%, transparent);
+  border:1px solid color-mix(in oklab, var(--accent) 32%, transparent);
+  border-radius:100px; padding:3px 9px; white-space:nowrap; line-height:1.3; }
 .card__title{ font-family:var(--font-display); font-weight:var(--display-weight); font-size:23px;
   letter-spacing:-0.015em; margin:0; }
 .card__blurb{ font-size:14.5px; color:var(--soft); margin:0; text-wrap:pretty; }
@@ -425,6 +431,10 @@ body.loaded .anim-rule::after{ transform:scaleX(1); }
 <script>
 /* ---------- Data ---------- */
 const PROJECTS = [
+  { id:"coastal-recession-ml", title:"Coastal Change Detection from Satellite Imagery", categories:["Open source"], year:2026, inDev:true, image:"images/coastal_recession.webp",
+    blurb:"A semi-supervised deep-learning pipeline that measures sandy-beach erosion from Landsat satellite imagery, studying documented sites like the Nile Delta, Southern California, the Gulf of Guinea, and the Mekong Delta.",
+    tags:["Python","Deep Learning","Satellite Imagery"], role:"Solo · ML research", featured:false,
+    link:"https://github.com/lukasn9/coastal-recession-ml" },
   { id:"penform", title:"PenForm", categories:["Apps"], year:2026, image:"images/penform_lessons.webp",
     blurb:"A handwriting-coaching app for iPad and iPhone. Practice Print, Cursive, Italic, Greek, or Russian/Cyrillic scripts with Apple Pencil, get on-device feedback on shape, slant, and smoothness, and track mastery, streaks, and XP as you improve.",
     tags:["SwiftUI","PencilKit","iPadOS"], role:"Solo · iOS app", featured:true,
@@ -487,6 +497,7 @@ const el = (tag, cls, html) => {
 const esc = (s) => String(s).replace(/[&<>"]/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;" }[c]));
 // `year` is the latest year (used for sorting / "Latest"); add `yearStart` to show a range.
 const yearLabel = (p) => p.yearStart && p.yearStart !== p.year ? `${p.yearStart}–${p.year}` : `${p.year}`;
+const devTag = (p) => p.inDev ? `<span class="status-tag">In Development</span>` : "";
 const initials = (title) => title.replace(/[^A-Za-z0-9 ]/g,"").split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0].toUpperCase()).join("") || "·";
 // Earthy palette to tint placeholder thumbnails so they aren't all the green accent.
 // Rotated by each project's position so the colors cycle evenly.
@@ -513,7 +524,7 @@ function renderFeatured() {
       <div class="feat__body">
         <div class="feat__head">
           <h3 class="feat__title">${esc(p.title)}</h3>
-          <span class="feat__year">${yearLabel(p)}</span>
+          <span class="feat__year-wrap"><span class="feat__year">${yearLabel(p)}</span>${devTag(p)}</span>
         </div>
         <p class="feat__blurb">${esc(p.blurb)}</p>
         <div class="feat__meta">
@@ -590,7 +601,7 @@ function renderWork() {
       <div class="card__body">
         <div class="card__top">
           <span class="card__cat">${esc(p.categories.join(" · "))}</span>
-          <span class="card__year">${yearLabel(p)}</span>
+          <span class="card__year-wrap"><span class="card__year">${yearLabel(p)}</span>${devTag(p)}</span>
         </div>
         <h3 class="card__title">${esc(p.title)}</h3>
         <p class="card__blurb">${esc(p.blurb)}</p>
